@@ -22,6 +22,9 @@ LINE = (
 
 def main() -> None:
     """Write the one-liner to the entry output path."""
+    # The competition scores exactly one line of 1-140 characters; fail
+    # loudly instead of ever writing an out-of-range entry.
+    assert 1 <= len(LINE) <= 140, f"line is {len(LINE)} characters"
     output_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(output_path)
     if parent:
